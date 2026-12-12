@@ -18,6 +18,13 @@ Os dados ficam só no celular (localStorage). Não tem senha, servidor nem custo
 - Link do app: https://dayanejdeazevedo-cmyk.github.io/controle-coleta/
 - Repositório: https://github.com/dayanejdeazevedo-cmyk/controle-coleta (público; não tem dado de cliente)
 
+## Versão 1.1 (12/12/2026)
+- Nome novo: **Lovic · Expedição**. Visual rosa e ameixa, com desenho de novelo e pacote.
+- Aba **Ajuda** com o passo a passo dentro do app.
+- `guia.html`: folha A4 com desenhos, para imprimir e colar na expedição.
+- Ícone próprio (`icon-192.png` e `icon-512.png`, um "L" provisório) e `manifest.json`, para virar app na tela do celular.
+- Falta o logo oficial: quando mandarem o PNG, é só trocar os ícones e o "L" do topo.
+
 ## Próximo passo
 - Testar a câmera no celular da fábrica com pacotes reais.
 
