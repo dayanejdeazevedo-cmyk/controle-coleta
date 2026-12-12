@@ -14,9 +14,12 @@ Os dados ficam só no celular (localStorage). Não tem senha, servidor nem custo
 - Testado: barrar cancelado, recusar repetido, pacote fora da lista, assinatura e comprovante.
 - **Não testado ainda:** câmera no celular (precisa estar publicado num link https).
 
+## Publicado
+- Link do app: https://dayanejdeazevedo-cmyk.github.io/controle-coleta/
+- Repositório: https://github.com/dayanejdeazevedo-cmyk/controle-coleta (público; não tem dado de cliente)
+
 ## Próximo passo
-- Publicar no GitHub Pages (precisa do login do GitHub da Dayane/João).
-- Testar no celular da fábrica com pacotes reais.
+- Testar a câmera no celular da fábrica com pacotes reais.
 
 ## Decisões
 - Pacotes são levados na agência J&T (não é coleta na fábrica).
