@@ -25,6 +25,17 @@ Os dados ficam só no celular (localStorage). Não tem senha, servidor nem custo
 - Ícone próprio (`icon-192.png` e `icon-512.png`, um "L" provisório) e `manifest.json`, para virar app na tela do celular.
 - Falta o logo oficial: quando mandarem o PNG, é só trocar os ícones e o "L" do topo.
 
+## Versão 2: tempo real (12/12/2026)
+- Os dados agora ficam na planilha do Google **"Lovic Expedição"**, no Drive da Dayane, com as abas Lista, Bipes e Comprovantes.
+- As fotos e assinaturas vão para a pasta do Drive "Lovic Expedição - fotos".
+- O programa da planilha (Apps Script) está publicado como App da Web. A cópia fica em `apps-script/Code.gs`, sem o código.
+- Na primeira vez, cada aparelho digita o **código da fábrica** (está no `.env`, que não sobe pro GitHub) e o nome de quem usa.
+- A lista é colada uma vez (de preferência no computador) e aparece em todos os aparelhos. A tela Início mostra "Ao vivo hoje" (últimos bipes) e as entregas fechadas, e atualiza a cada 15 segundos.
+- Sem internet: o app guarda os bipes numa fila e manda quando a internet volta.
+- Avisa se outro aparelho já bipou o mesmo pacote.
+- Testado com 2 aparelhos (computador + Chrome): lista, bipes, aviso de "já bipou", comprovante. Os dados de teste foram apagados da planilha.
+- **Se mudar o programa da planilha:** Implantar → Gerenciar implantações → editar → Nova versão (assim o endereço não muda).
+
 ## Próximo passo
 - Testar a câmera no celular da fábrica com pacotes reais.
 

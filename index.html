@@ -60,8 +60,8 @@ a.lk{color:var(--azul);font-weight:700}
 </style>
 </head>
 <body>
-<header><div class="logo">L</div><div><h1>Lovic · Expedição</h1><small>Etiquetas e entrega na J&amp;T</small></div></header>
-<nav class="np">
+<header><div class="logo">L</div><div><h1>Lovic · Expedição</h1><small id="sub">Etiquetas e entrega na J&amp;T</small></div></header>
+<nav class="np" id="nav">
 <button data-s="lista" class="on">Início</button>
 <button data-s="bipar">Bipar</button>
 <button data-s="fechar">Fechar</button>
@@ -70,23 +70,37 @@ a.lk{color:var(--azul);font-weight:700}
 </nav>
 <main>
 
-<section id="s-lista" class="on">
+<section id="s-config">
+<svg class="ilus" width="150" height="90" viewBox="0 0 120 80" aria-hidden="true"><circle cx="45" cy="45" r="28" fill="#f4c9d6" stroke="#5b1f3f" stroke-width="3"/><path d="M22 35c15 8 32 10 46 4M20 50c16 6 34 6 50-2M30 22c10 16 12 34 6 50" stroke="#5b1f3f" stroke-width="2.5" fill="none"/><path d="M73 45c14 0 20 12 34 8" stroke="#5b1f3f" stroke-width="3" fill="none"/><rect x="82" y="16" width="30" height="24" rx="4" fill="#fff" stroke="#5b1f3f" stroke-width="3"/><path d="M82 24h30M97 16v24" stroke="#c9a24a" stroke-width="3"/></svg>
+<h2 style="text-align:center">Bem-vinda!</h2>
+<div class="card">
+<p style="margin-top:0">Só na primeira vez neste aparelho:</p>
+<label><b>Código da fábrica</b><input type="text" id="c-cod" inputmode="numeric" autocomplete="off" placeholder="Peça para a Dayane"></label><br><br>
+<label><b>Seu nome</b> (ou nome do aparelho)<input type="text" id="c-nome" placeholder="Ex.: Ana, Celular da expedição"></label>
+<button class="b" id="bt-entrar">Entrar</button>
+<div id="c-msg"></div>
+</div>
+</section>
+
+<section id="s-lista">
 <svg class="ilus" width="150" height="90" viewBox="0 0 120 80" aria-hidden="true"><circle cx="45" cy="45" r="28" fill="#f4c9d6" stroke="#5b1f3f" stroke-width="3"/><path d="M22 35c15 8 32 10 46 4M20 50c16 6 34 6 50-2M30 22c10 16 12 34 6 50" stroke="#5b1f3f" stroke-width="2.5" fill="none"/><path d="M73 45c14 0 20 12 34 8" stroke="#5b1f3f" stroke-width="3" fill="none"/><rect x="82" y="16" width="30" height="24" rx="4" fill="#fff" stroke="#5b1f3f" stroke-width="3"/><path d="M82 24h30M97 16v24" stroke="#c9a24a" stroke-width="3"/></svg>
 <h2 id="saud" style="text-align:center">Lista do dia</h2>
+<p id="status" style="text-align:center;margin:0 0 8px;font-size:14px"></p>
 <div class="kpis" id="kpis"></div>
+<div class="card" id="aovivo"></div>
+<div class="card" id="box-canc"></div>
 <div class="card">
-<b>Atualizar com o UpSeller</b><br>
-<small class="m">No UpSeller, abra <b>Pedidos → Para Retirada</b>. Na aba <b>Para Retirada</b> e depois na aba <b>Problema de Retirada</b>: selecione a página toda (Ctrl+A), copie (Ctrl+C) e cole aqui. Pode colar as duas abas juntas ou uma de cada vez.</small>
+<b>Atualizar com o UpSeller</b> <small class="m">(de manhã, no computador)</small><br>
+<small class="m">No UpSeller, abra <b>Pedidos → Para Retirada</b>. Na aba <b>Para Retirada</b> e depois na aba <b>Problema de Retirada</b>: selecione a página toda (Ctrl+A), copie (Ctrl+C) e cole aqui. A lista aparece sozinha em todos os celulares.</small>
 <textarea id="cola" placeholder="Cole aqui o que copiou do UpSeller"></textarea>
 <button class="b" id="bt-importar">Ler lista colada</button>
 <div id="msg-imp"></div>
 </div>
-<div class="card" id="box-canc"></div>
 <div class="card">
 <b>Cancelado que não está na lista?</b>
 <div class="row"><input type="text" id="cod-canc" placeholder="Código de rastreio"><button class="b verm" id="bt-canc" style="flex:0 0 120px;margin:0">Marcar</button></div>
 </div>
-<button class="b sec" id="bt-limpar-lista">Apagar lista do dia</button>
+<button class="b sec" id="bt-limpar-lista">Apagar lista do dia (todos os celulares)</button>
 </section>
 
 <section id="s-bipar">
@@ -119,26 +133,26 @@ a.lk{color:var(--azul);font-weight:700}
 
 <section id="s-hist">
 <h2>Histórico de entregas</h2>
+<p class="m" style="margin-top:0"><small>Entregas de todos os celulares. Tudo também fica na planilha "Lovic Expedição", no Google Drive da Dayane.</small></p>
 <div id="hist"></div>
-<button class="b sec" id="bt-csv">Copiar planilha de tudo (para colar no Excel)</button>
 </section>
 
 <section id="s-ajuda">
 <h2>Como usar o app</h2>
-<div class="passo"><div class="n">1</div><div><b>Colocar o app na tela do celular</b> (só na primeira vez)<br>
-<small class="m"><b>Android:</b> abra o link no Chrome → toque nos 3 pontinhos ⋮ → <b>"Adicionar à tela inicial"</b> (ou "Instalar app").<br><b>iPhone:</b> abra no Safari → botão compartilhar ⬆ → <b>"Adicionar à Tela de Início"</b>.</small></div></div>
-<div class="passo"><div class="n">2</div><div><b>De manhã: atualizar a lista</b><br>
-<small class="m">No UpSeller (computador): <b>Pedidos → Para Retirada</b>. Na aba <b>Para Retirada</b>: Ctrl+A, Ctrl+C e cole na tela <b>Início</b> do app → "Ler lista colada". Faça o mesmo na aba <b>Problema de Retirada</b>.</small></div></div>
+<div class="passo"><div class="n">1</div><div><b>Primeira vez no celular</b><br>
+<small class="m"><b>Android:</b> abra o link no Chrome → 3 pontinhos ⋮ → <b>"Adicionar à tela inicial"</b> (ou "Instalar app").<br><b>iPhone:</b> abra no Safari → compartilhar ⬆ → <b>"Adicionar à Tela de Início"</b>.<br>Abra o app, digite o <b>código da fábrica</b> e o <b>seu nome</b>.</small></div></div>
+<div class="passo"><div class="n">2</div><div><b>De manhã: atualizar a lista</b> (no computador)<br>
+<small class="m">Abra o app no computador. No UpSeller: <b>Pedidos → Para Retirada</b>. Na aba <b>Para Retirada</b>: Ctrl+A, Ctrl+C e cole na tela <b>Início</b> → "Ler lista colada". Faça o mesmo na aba <b>Problema de Retirada</b>. A lista aparece sozinha nos celulares.</small></div></div>
 <div class="passo"><div class="n">3</div><div><b>Separar os cancelados</b><br>
 <small class="m">Na tela Início aparece a lista vermelha. <b>Tire esses pacotes da pilha</b> e entregue para a Dayane. Eles não vão para a J&amp;T.</small></div></div>
 <div class="passo"><div class="n">4</div><div><b>Na agência: bipar um por um</b><br>
 <small class="m">Toque em <b>Bipar</b> → <b>Ligar câmera</b> → aponte para o código de barras da etiqueta.</small>
 <div class="cores"><span class="okc">🟢 Verde: pode entregar</span><br><span class="noc">🔴 Vermelho: NÃO entrega, volta para a fábrica</span><br><span class="wac">🟠 Laranja: pare e ligue para a Dayane</span></div>
-<small class="m">A câmera não leu? Digite o número embaixo dela e toque OK.</small></div></div>
+<small class="m">A câmera não leu? Digite o número embaixo dela e toque OK. Sem internet? Pode bipar: o app guarda e manda quando a internet voltar.</small></div></div>
 <div class="passo"><div class="n">5</div><div><b>Fechar a entrega</b><br>
-<small class="m">Toque em <b>Fechar</b>: escreva o nome do atendente, peça para ele <b>assinar na tela</b> e tire <b>foto da pilha</b>. Toque em <b>Salvar comprovante</b> e depois <b>Mandar no WhatsApp</b> para o grupo.</small></div></div>
-<div class="card"><b>Dica:</b> use sempre o mesmo celular para levar os pacotes. O que é bipado fica guardado nele.</div>
+<small class="m">Toque em <b>Fechar</b>: escreva o nome do atendente, peça para ele <b>assinar na tela</b> e tire <b>foto da pilha</b>. Toque em <b>Salvar comprovante</b>. A Dayane já vê na hora; se quiser, toque em <b>Mandar no WhatsApp</b>.</small></div></div>
 <a class="lk" href="guia.html" target="_blank">📄 Abrir folha para imprimir (A4)</a>
+<button class="b sec" id="bt-sair" style="margin-top:20px">Trocar nome ou código deste aparelho</button>
 </section>
 
 <section id="s-comp">
@@ -154,63 +168,140 @@ a.lk{color:var(--azul);font-weight:700}
 
 <script>
 {
+const API='https://script.google.com/macros/s/AKfycbyqtCfB1XMyZTqwXkR3MC_kuoZCDXISNNd1IYx41xkugosjS3PrHeni-v8bReF9ApgRGQ/exec';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alertBox('Memória do celular cheia. Apague entregas antigas no Histórico.')}};
-let lista=load('cc_lista',{pacotes:{},atualizado:null});
-let atual=load('cc_atual',{itens:[],barrados:[]});
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alertBox('Memória do celular cheia.')}};
+let cfg=load('cc_cfg',{k:'',ap:''});
+let lista=load('cc_lista',{pacotes:{}});
+let atual=load('cc_atual',null);if(!atual||!atual.id)atual={id:Date.now(),itens:[],barrados:[]};
 let hist=load('cc_hist',[]);
+let srv=load('cc_srv',{bipes:[],comps:[],hora:null});
+let fila=load('cc_fila',[]);
+let online=null,enviando=false;
 const norm=c=>String(c||'').trim().toUpperCase().replace(/\s+/g,'');
 const hoje=()=>new Date().toLocaleDateString('pt-BR');
-const agora=()=>new Date().toLocaleString('pt-BR');
+const agora=()=>new Date().toLocaleString('pt-BR').replace(',','');
 function alertBox(t){const f=$('#flash');f.className='wac';f.textContent=t;f.style.display='block'}
 
-/* navegação */
+/* ---------- navegação ---------- */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.s));
-function abrir(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));if(s!=='bipar')pararCam();render()}
+function abrir(s){
+ if(!cfg.k)s='config';
+ $('#nav').style.display=s==='config'?'none':'flex';
+ document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));
+ if(s!=='bipar')pararCam();
+ if(s==='fechar')setTimeout(()=>{if(!temAss)ajustaCanvas()},50);
+ render();
+}
 
-/* leitura do texto copiado do UpSeller */
+/* ---------- planilha (servidor) ---------- */
+async function chamar(obj,k){
+ const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({k:k||cfg.k},obj))});
+ return r.json();
+}
+function addFila(obj){
+ const ult=fila[fila.length-1];
+ if(obj.a==='bipes'&&ult&&ult.a==='bipes'&&!(enviando&&fila.length===1))ult.itens.push(...obj.itens);
+ else fila.push(obj);
+ save('cc_fila',fila);sincronizar();
+}
+function aplicar(j){
+ if(!j||!j.ok)return;
+ const P={};
+ (j.lista||[]).forEach(p=>{const c=norm(p.cod);P[c]=Object.assign({},p,{cod:c})});
+ fila.forEach(f=>{
+  if(f.a==='limpar')for(const k in P)delete P[k];
+  if(f.a==='lista')f.pacotes.forEach(p=>{const a=P[p.cod];P[p.cod]=Object.assign({},a||{},p,{cancelado:p.cancelado||(a&&a.cancelado)||false})});
+ });
+ lista.pacotes=P;save('cc_lista',lista);
+ srv={bipes:j.bipes||[],comps:j.comps||[],hora:j.hora};save('cc_srv',srv);
+ render();
+}
+async function sincronizar(){
+ if(!cfg.k||enviando)return;
+ enviando=true;
+ try{
+  while(fila.length){
+   const j=await chamar(fila[0]);
+   if(j.erro==='codigo'){sair('O código da fábrica mudou. Digite o código novo.');return}
+   fila.shift();save('cc_fila',fila);
+   if(j.ok)aplicar(j);
+  }
+  aplicar(await chamar({a:'estado'}));
+  online=true;
+ }catch(e){online=false}
+ finally{enviando=false;renderStatus()}
+}
+setInterval(sincronizar,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincronizar()});
+window.addEventListener('online',sincronizar);
+
+/* ---------- primeira vez ---------- */
+$('#bt-entrar').onclick=async()=>{
+ const k=$('#c-cod').value.trim(),ap=$('#c-nome').value.trim();
+ if(!k||!ap){$('#c-msg').innerHTML='<p class="noc" style="padding:8px;border-radius:10px">Preencha o código e o seu nome.</p>';return}
+ $('#c-msg').innerHTML='<p class="m">Conferindo…</p>';
+ try{
+  const j=await chamar({a:'estado'},k);
+  if(j.erro==='codigo'){$('#c-msg').innerHTML='<p class="noc" style="padding:8px;border-radius:10px">Código errado. Confira com a Dayane.</p>';return}
+  cfg={k,ap};save('cc_cfg',cfg);if(!$('#f-quem').value)$('#f-quem').value=ap;aplicar(j);online=true;abrir('lista');
+ }catch(e){$('#c-msg').innerHTML='<p class="noc" style="padding:8px;border-radius:10px">Sem internet. Tente de novo.</p>'}
+};
+function sair(msg){cfg={k:'',ap:cfg.ap||''};save('cc_cfg',cfg);$('#c-nome').value=cfg.ap;abrir('config');if(msg)$('#c-msg').innerHTML='<p class="noc" style="padding:8px;border-radius:10px">'+esc(msg)+'</p>'}
+$('#bt-sair').onclick=()=>{if(confirmar('Trocar o nome ou o código deste aparelho?'))sair()};
+function confirmar(t){try{return window.confirm(t)}catch(e){return true}}
+
+/* ---------- lista do UpSeller ---------- */
 const SHIP=/(J&T|Express|logistics|Env[ií]os|Correios|Loggi|Jadlog|Total Express|Kangu|Imile|Flash)/i;
+const PLATS=['TikTok Shop','Shopee','Shein','Mercado Livre','Nuvemshop','Magalu','Amazon'];
 function lerTexto(txt){
  const blocos=txt.split(/\n\s*#(?=UPD)/).slice(1);
- let novos=0,canc=0;
+ const out=[];let novos=0,canc=0;
  for(const b of blocos){
   let L=b.split('\n').map(s=>s.trim()).filter(Boolean);
   const fim=L.findIndex((x,i)=>x==='Mais'&&i>5);if(fim>0)L=L.slice(0,fim+1);
   let cod='';
   for(let i=0;i<L.length;i++){if(SHIP.test(L[i])&&!/Log[ií]stica\/Armaz/.test(L[i])&&L[i+1]&&/^[A-Z0-9]{8,25}$/i.test(L[i+1])){cod=norm(L[i+1]);break}}
   if(!cod)continue;
-  const plats=['TikTok Shop','Shopee','Shein','Mercado Livre','Nuvemshop','Magalu','Amazon'];
-  const pi=L.findIndex(x=>plats.includes(x));
+  const pi=L.findIndex(x=>PLATS.includes(x));
   const loja=pi>0?L[pi-1]:'';
   const itens=[];L.forEach((x,i)=>{const m=(L[i+1]||'').match(/^×\s*(\d+)/);if(m)itens.push(x.replace(/-UN$/,'')+(m[1]>1?' ×'+m[1]:''))});
   const cancelado=L.some(x=>x==='Cancelado');
-  const ped=L[0].split(/\s/)[0];
   const ant=lista.pacotes[cod];
   if(!ant)novos++;
   if(cancelado&&!(ant&&ant.cancelado))canc++;
-  lista.pacotes[cod]={cod,loja,itens:itens.join(', '),ped,cancelado:cancelado||(ant&&ant.cancelado)||false};
+  const p={cod,loja,itens:itens.join(', '),ped:L[0].split(/\s/)[0],cancelado:cancelado||(ant&&ant.cancelado)||false};
+  lista.pacotes[cod]=p;out.push(p);
  }
- lista.atualizado=agora();save('cc_lista',lista);
- return {lidos:blocos.length,novos,canc};
+ save('cc_lista',lista);
+ if(out.length)addFila({a:'lista',pacotes:out});
+ return {lidos:out.length,novos,canc};
 }
 $('#bt-importar').onclick=()=>{
  const t=$('#cola').value;
- if(!/#UPD/.test(t)){$('#msg-imp').innerHTML='<p class="noc" style="padding:8px;border-radius:8px">Não achei pedidos no texto. Copie a página do UpSeller inteira (Ctrl+A, Ctrl+C).</p>';return}
+ if(!/#UPD/.test(t)){$('#msg-imp').innerHTML='<p class="noc" style="padding:8px;border-radius:10px">Não achei pedidos no texto. Copie a página do UpSeller inteira (Ctrl+A, Ctrl+C).</p>';return}
  const r=lerTexto(t);$('#cola').value='';
- $('#msg-imp').innerHTML=`<p class="okc" style="padding:8px;border-radius:8px">Li ${r.lidos} pedidos · ${r.novos} novos · ${r.canc} cancelados.</p>`;
+ $('#msg-imp').innerHTML=`<p class="okc" style="padding:8px;border-radius:10px">Li ${r.lidos} pedidos · ${r.novos} novos · ${r.canc} cancelados. Enviando para os celulares…</p>`;
  render();
 };
-$('#bt-canc').onclick=()=>{const c=norm($('#cod-canc').value);if(!c)return;lista.pacotes[c]=Object.assign(lista.pacotes[c]||{cod:c,loja:'',itens:'',ped:''},{cancelado:true});save('cc_lista',lista);$('#cod-canc').value='';render()};
-$('#bt-limpar-lista').onclick=()=>{if(confirmar('Apagar a lista do dia? (O histórico de entregas continua salvo.)')){lista={pacotes:{},atualizado:null};save('cc_lista',lista);render()}};
-function confirmar(t){try{return window.confirm(t)}catch(e){return true}}
+$('#bt-canc').onclick=()=>{const c=norm($('#cod-canc').value);if(!c)return;const p=Object.assign({cod:c,loja:'',itens:'',ped:''},lista.pacotes[c]||{},{cancelado:true});lista.pacotes[c]=p;save('cc_lista',lista);addFila({a:'lista',pacotes:[p]});$('#cod-canc').value='';render()};
+$('#bt-limpar-lista').onclick=()=>{if(confirmar('Apagar a lista do dia em TODOS os celulares? (O histórico de entregas continua salvo.)')){lista.pacotes={};save('cc_lista',lista);addFila({a:'limpar'});render()}};
 
-/* entregues em qualquer entrega salva */
-const entreguesSet=()=>{const s=new Set();hist.forEach(h=>h.itens.forEach(i=>s.add(i.cod)));return s};
+/* ---------- quem já entregou / quem está bipando ---------- */
+function entregues(){const s=new Set();srv.comps.forEach(c=>String(c.cods||'').split(' ').forEach(x=>x&&s.add(x)));hist.forEach(h=>h.itens.forEach(i=>s.add(i.cod)));return s}
+function bipadoOutro(c){
+ const ents=new Set(srv.comps.map(x=>String(x.ent)));let ult=null;
+ srv.bipes.forEach(b=>{if(b.cod===c)ult=b});
+ if(ult&&String(ult.ent)!==String(atual.id)&&(ult.st==='ok'||ult.st==='fora')&&!ents.has(String(ult.ent)))return ult;
+ return null;
+}
 
-/* bipar */
+/* ---------- bipar ---------- */
 let ultimo='',ultimoT=0;
+function mandaBip(c,st,p){addFila({a:'bipes',itens:[{hora:agora(),ap:cfg.ap,ent:String(atual.id),cod:c,st,itens:(p&&p.itens)||'',loja:(p&&p.loja)||''}]})}
 function bip(raw){
  const c=norm(raw);if(!c||c.length<6)return;
  const t=Date.now();if(c===ultimo&&t-ultimoT<2500)return;ultimo=c;ultimoT=t;
@@ -218,16 +309,18 @@ function bip(raw){
  if(atual.itens.some(i=>i.cod===c)){f.className='wac';f.textContent='Já bipado: '+c;som(600,.08);return}
  if(p&&p.cancelado){
   f.className='noc';f.innerHTML='✖ CANCELADO – NÃO ENTREGAR<br><small>'+esc(c)+' · '+esc(p.itens)+'</small>';
-  if(!atual.barrados.some(i=>i.cod===c))atual.barrados.push({cod:c,itens:p.itens,loja:p.loja,hora:agora()});
+  if(!atual.barrados.some(i=>i.cod===c)){atual.barrados.push({cod:c,itens:p.itens,loja:p.loja,hora:agora()});mandaBip(c,'barrado',p)}
   vib([300,100,300,100,300]);som(220,.6);
- }else if(entreguesSet().has(c)){
-  f.className='wac';f.textContent='Atenção: esse pacote já consta como entregue antes ('+c+')';vib([200,100,200]);som(440,.3);
+ }else if(entregues().has(c)){
+  f.className='wac';f.textContent='Atenção: esse pacote já foi entregue antes ('+c+')';vib([200,100,200]);som(440,.3);
+ }else if(bipadoOutro(c)){
+  const o=bipadoOutro(c);f.className='wac';f.innerHTML='Atenção: '+esc(o.ap)+' já bipou esse pacote às '+esc(String(o.q).slice(11,16))+'<br><small>'+esc(c)+'</small>';vib([200,100,200]);som(440,.3);
  }else if(p){
   f.className='okc';f.innerHTML='✔ Pode entregar<br><small>'+esc(c)+' · '+esc(p.itens)+'</small>';
-  atual.itens.push({cod:c,itens:p.itens,loja:p.loja,status:'ok',hora:agora()});vib(80);som(1200,.12);
+  atual.itens.push({cod:c,itens:p.itens,loja:p.loja,status:'ok',hora:agora()});mandaBip(c,'ok',p);vib(80);som(1200,.12);
  }else{
   f.className='wac';f.innerHTML='⚠ Fora da lista – confira no UpSeller<br><small>'+esc(c)+'</small>';
-  atual.itens.push({cod:c,itens:'',loja:'',status:'fora',hora:agora()});vib([150,80,150]);som(500,.25);
+  atual.itens.push({cod:c,itens:'',loja:'',status:'fora',hora:agora()});mandaBip(c,'fora',null);vib([150,80,150]);som(500,.25);
  }
  save('cc_atual',atual);renderBip();
 }
@@ -239,12 +332,12 @@ function renderBip(){
  const b=atual.barrados.map(i=>`<li class="no"><span><b>${esc(i.cod)}</b> · CANCELADO, separado<br>${esc(i.itens)}</span></li>`);
  $('#lista-bip').innerHTML=b.concat(a).join('');
 }
-$('#lista-bip').onclick=e=>{const d=e.target.dataset.del;if(d){atual.itens=atual.itens.filter(i=>i.cod!==d);save('cc_atual',atual);renderBip()}};
+$('#lista-bip').onclick=e=>{const d=e.target.dataset.del;if(d){atual.itens=atual.itens.filter(i=>i.cod!==d);save('cc_atual',atual);mandaBip(d,'removido',null);renderBip()}};
 
 let actx;function som(freq,dur){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=freq;o.connect(g);g.connect(actx.destination);g.gain.value=.25;o.start();o.stop(actx.currentTime+dur)}catch(e){}}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
-/* câmera */
+/* ---------- câmera ---------- */
 let stream=null,loopId=null,zx=null;
 $('#bt-cam').onclick=ligarCam;$('#bt-parar').onclick=pararCam;
 async function ligarCam(){
@@ -267,7 +360,7 @@ async function ligarCam(){
 }
 function pararCam(){clearTimeout(loopId);if(stream&&stream.getTracks)stream.getTracks().forEach(t=>t.stop());stream=null;if(zx){try{zx.reset()}catch(e){}zx=null}const v=$('#video');if(v)v.srcObject=null}
 
-/* assinatura */
+/* ---------- assinatura ---------- */
 const cv=$('#sig'),cx=cv.getContext('2d');let des=false,temAss=false;
 function ajustaCanvas(){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;cx.scale(2,2);cx.lineWidth=2.2;cx.lineCap='round';cx.strokeStyle='#000';temAss=false}
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -275,26 +368,28 @@ cv.onpointerdown=e=>{des=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e
 cv.onpointermove=e=>{if(!des)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke();temAss=true};
 cv.onpointerup=()=>des=false;
 $('#bt-sig-limpa').onclick=ajustaCanvas;
+function assinaturaPequena(){const c=document.createElement('canvas');c.width=cv.width/2;c.height=cv.height/2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
 
-/* foto */
+/* ---------- foto ---------- */
 let fotoData='';
 $('#f-foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const m=900,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);fotoData=c.toDataURL('image/jpeg',.6);$('#f-prev').src=fotoData;$('#f-prev').style.display='block'};img.src=URL.createObjectURL(f)};
 
-/* salvar entrega */
+/* ---------- salvar entrega ---------- */
 $('#bt-salvar').onclick=()=>{
  if(!atual.itens.length){alertBox('Nenhum pacote bipado ainda.');abrir('bipar');return}
  const local=$('#f-local').value.trim(),atend=$('#f-atend').value.trim(),quem=$('#f-quem').value.trim();
  if(!atend){$('#f-atend').focus();$('#f-atend').style.borderColor='red';return}
- const e={id:Date.now(),data:agora(),local,atend,quem,assinatura:temAss?cv.toDataURL('image/png'):'',foto:fotoData,itens:atual.itens,barrados:atual.barrados};
- hist.unshift(e);if(hist.length>60)hist=hist.slice(0,60);save('cc_hist',hist);
+ const e={id:atual.id,data:agora(),local,atend,quem,assinatura:temAss?assinaturaPequena():'',foto:fotoData,itens:atual.itens,barrados:atual.barrados};
+ hist.unshift(e);if(hist.length>30)hist=hist.slice(0,30);save('cc_hist',hist);
+ addFila({a:'comp',comp:{ent:String(e.id),data:e.data,local,atend,quem,n:e.itens.length,nb:e.barrados.length,cods:e.itens.map(i=>i.cod).join(' '),codsb:e.barrados.map(i=>i.cod).join(' '),assinatura:e.assinatura,foto:e.foto}});
  try{localStorage.setItem('cc_local',local);localStorage.setItem('cc_quem',quem)}catch(x){}
- atual={itens:[],barrados:[]};save('cc_atual',atual);fotoData='';$('#f-prev').style.display='none';$('#f-foto').value='';$('#f-atend').value='';ajustaCanvas();
+ atual={id:Date.now(),itens:[],barrados:[]};save('cc_atual',atual);fotoData='';$('#f-prev').style.display='none';$('#f-foto').value='';$('#f-atend').value='';ajustaCanvas();
  mostrarComp(e);
 };
 
 function textoComp(e){
  const porLoja={};e.itens.forEach(i=>{const k=i.loja||'sem loja';porLoja[k]=(porLoja[k]||0)+1});
- return `COMPROVANTE DE ENTREGA J&T\n${e.data}\nLocal: ${e.local||'-'}\nRecebido por: ${e.atend}\nEntregue por: ${e.quem||'-'}\nPacotes: ${e.itens.length} (${Object.entries(porLoja).map(([k,v])=>k+' '+v).join(', ')})\n\n`+e.itens.map((i,n)=>`${n+1}. ${i.cod} ${i.itens?'- '+i.itens:''}${i.status==='fora'?' (fora da lista)':''}`).join('\n')+(e.barrados.length?`\n\nBARRADOS (cancelados, NÃO entregues): ${e.barrados.length}\n`+e.barrados.map(i=>'- '+i.cod+' '+(i.itens||'')).join('\n'):'');
+ return `COMPROVANTE DE ENTREGA J&T – Lovic\n${e.data}\nLocal: ${e.local||'-'}\nRecebido por: ${e.atend}\nEntregue por: ${e.quem||'-'}\nPacotes: ${e.itens.length} (${Object.entries(porLoja).map(([k,v])=>k+' '+v).join(', ')})\n\n`+e.itens.map((i,n)=>`${n+1}. ${i.cod} ${i.itens?'- '+i.itens:''}${i.status==='fora'?' (fora da lista)':''}`).join('\n')+(e.barrados.length?`\n\nBARRADOS (cancelados, NÃO entregues): ${e.barrados.length}\n`+e.barrados.map(i=>'- '+i.cod+' '+(i.itens||'')).join('\n'):'');
 }
 let compAtual=null;
 function mostrarComp(e){
@@ -305,34 +400,52 @@ function mostrarComp(e){
  <ol style="font-size:13px;padding-left:20px">${e.itens.map(i=>`<li>${esc(i.cod)} ${i.itens?'– '+esc(i.itens):''} ${i.loja?'('+esc(i.loja)+')':''}${i.status==='fora'?' <b style="color:var(--laranja)">fora da lista</b>':''}</li>`).join('')}</ol>
  ${e.assinatura?`<p><b>Assinatura:</b><br><img src="${e.assinatura}" style="max-height:120px;border-bottom:1px solid #333"></p>`:'<p><i>Sem assinatura</i></p>'}
  ${e.foto?`<p><b>Foto da pilha:</b><br><img src="${e.foto}"></p>`:''}`;
+ $('#nav').style.display='flex';
  document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='s-comp'));window.scrollTo(0,0);
 }
 $('#bt-share').onclick=async()=>{if(!compAtual)return;const t=textoComp(compAtual);try{if(navigator.share){const files=[];if(compAtual.foto){const b=await (await fetch(compAtual.foto)).blob();files.push(new File([b],'pilha.jpg',{type:'image/jpeg'}))}const d={text:t};if(files.length&&navigator.canShare&&navigator.canShare({files}))d.files=files;await navigator.share(d)}else{await navigator.clipboard.writeText(t);alertBox('Texto copiado. Cole no WhatsApp.')}}catch(e){}};
 $('#bt-print').onclick=()=>{try{window.print()}catch(e){}};
 $('#bt-voltar').onclick=()=>abrir('hist');
 
-/* histórico */
+/* ---------- histórico ---------- */
+function links(c){return (c.foto?`<a class="lk" href="${esc(c.foto)}" target="_blank">📷 foto</a> `:'')+(c.assin?`<a class="lk" href="${esc(c.assin)}" target="_blank">✍ assinatura</a>`:'')}
 function renderHist(){
- $('#hist').innerHTML=hist.length?hist.map(h=>`<div class="hist"><b>${esc(h.data)}</b> · ${h.itens.length} pacotes${h.barrados.length?` · <span style="color:var(--vermelho)">${h.barrados.length} barrados</span>`:''}<br><small class="m">${esc(h.local||'')} · recebido por ${esc(h.atend)}</small><br><button class="b sec" data-ver="${h.id}" style="min-height:40px">Ver comprovante</button></div>`).join(''):'<p class="m">Nenhuma entrega salva ainda.</p>';
+ const C=srv.comps.slice().reverse();
+ $('#hist').innerHTML=C.length?C.map(c=>{const local=hist.find(h=>String(h.id)===String(c.ent));return `<div class="hist"><b>${esc(c.q)}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''}<br><small class="m">${esc(c.local||'')} · recebido por ${esc(c.atend)} · entregue por ${esc(c.quem||'-')}</small><br>${links(c)}${local?`<button class="b sec" data-ver="${esc(local.id)}" style="min-height:40px">Ver comprovante</button>`:''}</div>`}).join(''):'<p class="m">Nenhuma entrega salva ainda.</p>';
 }
-$('#hist').onclick=e=>{const id=+e.target.dataset.ver;const h=hist.find(x=>x.id===id);if(h)mostrarComp(h)};
-$('#bt-csv').onclick=async()=>{const linhas=[['data','local','recebido_por','codigo','pecas','loja','situacao']];hist.forEach(h=>{h.itens.forEach(i=>linhas.push([h.data,h.local,h.atend,i.cod,i.itens,i.loja,i.status==='fora'?'fora da lista':'entregue']));h.barrados.forEach(i=>linhas.push([h.data,h.local,h.atend,i.cod,i.itens,i.loja,'barrado cancelado']))});const t=linhas.map(l=>l.map(x=>String(x??'').replace(/\t|\n/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);alertBox('Planilha copiada. Cole no Excel ou Google Planilhas.')}catch(e){alertBox('Não consegui copiar.')}};
+$('#hist').onclick=e=>{const id=e.target.dataset.ver;if(!id)return;const h=hist.find(x=>String(x.id)===id);if(h)mostrarComp(h)};
 
-/* painel */
+/* ---------- tela inicial ---------- */
+function renderStatus(){
+ const el=$('#status');if(!el)return;
+ const h=srv.hora?String(srv.hora).slice(11,16):'';
+ el.innerHTML=(online===false?'<span style="color:var(--vermelho)">● Sem internet</span>':'<span style="color:var(--verde)">● Ao vivo</span>'+(h?' · atualizado '+esc(h):''))+(fila.length?` · <b>${fila.length}</b> envio(s) esperando`:'');
+}
 function render(){
- const P=Object.values(lista.pacotes),ent=entreguesSet();
+ const P=Object.values(lista.pacotes),ent=entregues();
  const canc=P.filter(p=>p.cancelado),prontos=P.filter(p=>!p.cancelado);
- const naFab=prontos.filter(p=>!ent.has(p.cod)&&!atual.itens.some(i=>i.cod===p.cod));
- const entHoje=hist.filter(h=>h.data.startsWith(hoje())).reduce((a,h)=>a+h.itens.length,0);
- $('#kpis').innerHTML=`<div class="kpi"><b>${prontos.length}</b>prontos na lista</div><div class="kpi g"><b>${entHoje}</b>entregues hoje</div><div class="kpi o"><b>${naFab.length}</b>ainda na fábrica</div><div class="kpi r"><b>${canc.length}</b>cancelados: tirar da pilha</div><div style="grid-column:1/-1"><small class="m">Lista atualizada: ${esc(lista.atualizado||'nunca')}</small></div>`;
+ const naFab=prontos.filter(p=>!ent.has(p.cod));
+ const hj=hoje();
+ const compsHoje=srv.comps.filter(c=>String(c.q).startsWith(hj));
+ const entHoje=compsHoje.reduce((a,c)=>a+(+c.n||0),0);
+ const bipHoje=srv.bipes.filter(b=>String(b.q).startsWith(hj)&&b.st!=='removido');
+ const hr=new Date().getHours();
+ $('#saud').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(cfg.ap?', '+cfg.ap.split(' ')[0]:'')+'!';
+ $('#sub').textContent=cfg.ap?'Aparelho: '+cfg.ap:'Etiquetas e entrega na J&T';
+ $('#kpis').innerHTML=`<div class="kpi"><b>${prontos.length}</b>prontos na lista</div><div class="kpi g"><b>${entHoje}</b>entregues hoje</div><div class="kpi o"><b>${naFab.length}</b>ainda na fábrica</div><div class="kpi r"><b>${canc.length}</b>cancelados: tirar da pilha</div>`;
+ const ic={ok:'✔',barrado:'✖',fora:'⚠'};
+ $('#aovivo').innerHTML=`<b>Ao vivo hoje</b> <small class="m">(${bipHoje.length} bipes)</small>`+(bipHoje.length?`<ul class="l">${bipHoje.slice(-12).reverse().map(b=>`<li class="${b.st==='barrado'?'no':b.st==='fora'?'wa':''}"><span>${esc(String(b.q).slice(11,16))} · <b>${esc(b.itens||b.cod)}</b> ${ic[b.st]||''}<br><small class="m">${esc(b.ap)}${b.loja?' · '+esc(b.loja):''}</small></span></li>`).join('')}</ul>`:'<p class="m" style="margin:4px 0 0">Nenhum pacote bipado hoje ainda.</p>')+
+  (compsHoje.length?`<p style="margin:10px 0 4px"><b>Entregas fechadas hoje</b></p>`+compsHoje.slice().reverse().map(c=>`<div class="hist" style="margin:4px 0"><b>${esc(String(c.q).slice(11,16))}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''} · ${esc(c.local||'')}<br><small class="m">recebido por ${esc(c.atend)} · ${esc(c.quem||'')}</small><br>${links(c)}</div>`).join(''):'');
  $('#box-canc').innerHTML=canc.length?`<b style="color:var(--vermelho)">Cancelados: separar e NÃO entregar (${canc.length})</b><ul class="l">${canc.map(p=>`<li class="no"><span><b>${esc(p.cod)}</b><br>${esc(p.itens)} ${p.loja?'· '+esc(p.loja):''}</span></li>`).join('')}</ul>`:'<b>Nenhum cancelado na lista.</b>';
  $('#resumo-f').innerHTML=`<b>${atual.itens.length}</b> pacotes bipados${atual.barrados.length?` · <span style="color:var(--vermelho)">${atual.barrados.length} barrados</span>`:''}${atual.itens.some(i=>i.status==='fora')?'<br><span style="color:var(--laranja)">Tem pacote fora da lista: confira antes.</span>':''}`;
- const h=new Date().getHours();$('#saud').textContent=(h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!')+' Lista de '+hoje().slice(0,5);
- renderBip();renderHist();
+ renderStatus();renderBip();renderHist();
 }
-try{$('#f-local').value=localStorage.getItem('cc_local')||'';$('#f-quem').value=localStorage.getItem('cc_quem')||''}catch(e){}
+
+try{$('#f-local').value=localStorage.getItem('cc_local')||'';$('#f-quem').value=localStorage.getItem('cc_quem')||cfg.ap||''}catch(e){}
+$('#c-nome').value=cfg.ap||'';
 new ResizeObserver(()=>{if(!temAss)ajustaCanvas()}).observe(cv);
-render();
+abrir(cfg.k?'lista':'config');
+sincronizar();
 }
 </script>
 </body>
