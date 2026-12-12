@@ -44,6 +44,11 @@ Os dados ficam só no celular (localStorage). Não tem senha, servidor nem custo
 - A planilha ganhou a coluna "ponto" nas abas Lista e Comprovantes (programa da planilha, versão 2).
 - Testado com a lista real do UpSeller: Para Imprimir 100/100 lidos (J&T 74, Shopee 21, IMB 2, iMile 1, Mercado Livre 1, Retirada 1) e Para Retirada 22/22.
 
+## Visual com o logo oficial (12/12/2026)
+- `logo.png` é o logo da Lovic Tricot (mármore bege, letras pretas, borda dourada), recortado da imagem que a Dayane mandou.
+- `icon-192.png` e `icon-512.png` são os ícones da tela do celular, feitos com o logo.
+- Cores do app e da folha A4: bege mármore, preto e dourado (#b8975a). Antes eram rosa e ameixa.
+
 ## Próximo passo
 - Testar a câmera no celular da fábrica com pacotes reais.
 
