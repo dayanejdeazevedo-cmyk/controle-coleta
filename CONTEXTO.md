@@ -36,6 +36,14 @@ Os dados ficam só no celular (localStorage). Não tem senha, servidor nem custo
 - Testado com 2 aparelhos (computador + Chrome): lista, bipes, aviso de "já bipou", comprovante. Os dados de teste foram apagados da planilha.
 - **Se mudar o programa da planilha:** Implantar → Gerenciar implantações → editar → Nova versão (assim o endereço não muda).
 
+## Versão 2.1: pontos de entrega (12/12/2026)
+- Cada pacote ganha um **ponto**, tirado da transportadora no UpSeller: J&T, Shopee, Mercado Livre, iMile (Shein), IMB (Shein) ou Retirada pelo cliente.
+- Corrigida a leitura da Shein "IMB": o código vem depois de uma linha "[RC01]".
+- Na tela Bipar, a pessoa escolhe o ponto antes de bipar. Pacote de outro ponto: aviso laranja e o pacote não entra na entrega.
+- O comprovante sai com o nome do ponto. A tela Início mostra "Falta sair por ponto".
+- A planilha ganhou a coluna "ponto" nas abas Lista e Comprovantes (programa da planilha, versão 2).
+- Testado com a lista real do UpSeller: Para Imprimir 100/100 lidos (J&T 74, Shopee 21, IMB 2, iMile 1, Mercado Livre 1, Retirada 1) e Para Retirada 22/22.
+
 ## Próximo passo
 - Testar a câmera no celular da fábrica com pacotes reais.
 

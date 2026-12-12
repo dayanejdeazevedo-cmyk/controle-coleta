@@ -60,7 +60,7 @@ a.lk{color:var(--azul);font-weight:700}
 </style>
 </head>
 <body>
-<header><div class="logo">L</div><div><h1>Lovic · Expedição</h1><small id="sub">Etiquetas e entrega na J&amp;T</small></div></header>
+<header><div class="logo">L</div><div><h1>Lovic · Expedição</h1><small id="sub">Etiquetas e entregas nos pontos</small></div></header>
 <nav class="np" id="nav">
 <button data-s="lista" class="on">Início</button>
 <button data-s="bipar">Bipar</button>
@@ -105,6 +105,8 @@ a.lk{color:var(--azul);font-weight:700}
 
 <section id="s-bipar">
 <h2>Bipar pacotes na entrega</h2>
+<style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{border:2px solid var(--azul);background:#fff;color:var(--azul);border-radius:999px;padding:10px 14px;font:800 15px Nunito,sans-serif;min-height:44px}.chips button.on{background:var(--azul);color:#fff}</style>
+<div class="card" id="box-ponto"><b>Onde você está entregando?</b><div class="chips" id="pontos"></div></div>
 <video id="video" playsinline muted></video>
 <div class="row np">
 <button class="b" id="bt-cam">Ligar câmera</button>
@@ -120,7 +122,7 @@ a.lk{color:var(--azul);font-weight:700}
 <h2>Fechar entrega</h2>
 <div class="card" id="resumo-f"></div>
 <label>Agência / local<input type="text" id="f-local" placeholder="Ex.: J&T agência centro"></label><br><br>
-<label>Nome de quem recebeu na J&amp;T<input type="text" id="f-atend"></label><br><br>
+<label>Nome de quem recebeu no ponto<input type="text" id="f-atend"></label><br><br>
 <label>Quem da fábrica entregou<input type="text" id="f-quem"></label><br><br>
 <b>Assinatura de quem recebeu</b>
 <canvas id="sig"></canvas>
@@ -146,7 +148,7 @@ a.lk{color:var(--azul);font-weight:700}
 <div class="passo"><div class="n">3</div><div><b>Separar os cancelados</b><br>
 <small class="m">Na tela Início aparece a lista vermelha. <b>Tire esses pacotes da pilha</b> e entregue para a Dayane. Eles não vão para a J&amp;T.</small></div></div>
 <div class="passo"><div class="n">4</div><div><b>Na agência: bipar um por um</b><br>
-<small class="m">Toque em <b>Bipar</b> → <b>Ligar câmera</b> → aponte para o código de barras da etiqueta.</small>
+<small class="m">Toque em <b>Bipar</b> → escolha <b>onde está entregando</b> (J&amp;T, Shopee, Mercado Livre, Shein…) → <b>Ligar câmera</b> → aponte para o código de barras da etiqueta. Se o pacote for de outro ponto, o app avisa em laranja: separe para levar no ponto certo.</small>
 <div class="cores"><span class="okc">🟢 Verde: pode entregar</span><br><span class="noc">🔴 Vermelho: NÃO entrega, volta para a fábrica</span><br><span class="wac">🟠 Laranja: pare e ligue para a Dayane</span></div>
 <small class="m">A câmera não leu? Digite o número embaixo dela e toque OK. Sem internet? Pode bipar: o app guarda e manda quando a internet voltar.</small></div></div>
 <div class="passo"><div class="n">5</div><div><b>Fechar a entrega</b><br>
@@ -255,7 +257,9 @@ $('#bt-sair').onclick=()=>{if(confirmar('Trocar o nome ou o código deste aparel
 function confirmar(t){try{return window.confirm(t)}catch(e){return true}}
 
 /* ---------- lista do UpSeller ---------- */
-const SHIP=/(J&T|Express|logistics|Env[ií]os|Correios|Loggi|Jadlog|Total Express|Kangu|Imile|Flash)/i;
+const SHIP=/(J&T|Express|logistics|Env[ií]os|Correios|Loggi|Jadlog|Total Express|Kangu|Imile|Flash|^IMB$|Retirada pelo Comprador)/i;
+const eTransp=x=>SHIP.test(x)&&!/Log[ií]stica\/Armaz/.test(x);
+function pontoDe(t){t=String(t||'');if(/J&T/i.test(t))return 'J&T';if(/Shopee/i.test(t))return 'Shopee';if(/Mercado/i.test(t))return 'Mercado Livre';if(/IMILE/i.test(t))return 'iMile (Shein)';if(/^IMB$/i.test(t))return 'IMB (Shein)';if(/Retirada pelo Comprador/i.test(t))return 'Retirada pelo cliente';return t.replace(/\s*\[.*$/,'').slice(0,30)||'Outro'}
 const PLATS=['TikTok Shop','Shopee','Shein','Mercado Livre','Nuvemshop','Magalu','Amazon'];
 function lerTexto(txt){
  const blocos=txt.split(/\n\s*#(?=UPD)/).slice(1);
@@ -263,8 +267,8 @@ function lerTexto(txt){
  for(const b of blocos){
   let L=b.split('\n').map(s=>s.trim()).filter(Boolean);
   const fim=L.findIndex((x,i)=>x==='Mais'&&i>5);if(fim>0)L=L.slice(0,fim+1);
-  let cod='';
-  for(let i=0;i<L.length;i++){if(SHIP.test(L[i])&&!/Log[ií]stica\/Armaz/.test(L[i])&&L[i+1]&&/^[A-Z0-9]{8,25}$/i.test(L[i+1])){cod=norm(L[i+1]);break}}
+  let cod='',transp='';
+  for(let i=0;i<L.length&&!cod;i++){if(!eTransp(L[i]))continue;for(let j=i+1;j<=i+3&&j<L.length;j++){if(/^\[.*\]$/.test(L[j]))continue;if(/^[A-Z0-9]{8,25}$/i.test(L[j])){cod=norm(L[j]);transp=L[i]}break}}
   if(!cod)continue;
   const pi=L.findIndex(x=>PLATS.includes(x));
   const loja=pi>0?L[pi-1]:'';
@@ -273,7 +277,7 @@ function lerTexto(txt){
   const ant=lista.pacotes[cod];
   if(!ant)novos++;
   if(cancelado&&!(ant&&ant.cancelado))canc++;
-  const p={cod,loja,itens:itens.join(', '),ped:L[0].split(/\s/)[0],cancelado:cancelado||(ant&&ant.cancelado)||false};
+  const p={cod,loja,itens:itens.join(', '),ped:L[0].split(/\s/)[0],ponto:pontoDe(transp),cancelado:cancelado||(ant&&ant.cancelado)||false};
   lista.pacotes[cod]=p;out.push(p);
  }
  save('cc_lista',lista);
@@ -306,7 +310,9 @@ function bip(raw){
  const c=norm(raw);if(!c||c.length<6)return;
  const t=Date.now();if(c===ultimo&&t-ultimoT<2500)return;ultimo=c;ultimoT=t;
  const p=lista.pacotes[c];const f=$('#flash');f.style.display='block';
+ if(!atual.ponto){f.className='wac';f.textContent='Antes de bipar, escolha lá em cima onde você está entregando.';vib([150,80,150]);som(500,.25);return}
  if(atual.itens.some(i=>i.cod===c)){f.className='wac';f.textContent='Já bipado: '+c;som(600,.08);return}
+ if(p&&!p.cancelado&&p.ponto&&p.ponto!==atual.ponto){f.className='wac';f.innerHTML='⚠ Esse pacote é de <b>'+esc(p.ponto)+'</b>, não entregue aqui!<br><small>'+esc(c)+' · '+esc(p.itens)+' · separe para o ponto certo</small>';vib([200,100,200,100,200]);som(440,.4);return}
  if(p&&p.cancelado){
   f.className='noc';f.innerHTML='✖ CANCELADO – NÃO ENTREGAR<br><small>'+esc(c)+' · '+esc(p.itens)+'</small>';
   if(!atual.barrados.some(i=>i.cod===c)){atual.barrados.push({cod:c,itens:p.itens,loja:p.loja,hora:agora()});mandaBip(c,'barrado',p)}
@@ -326,7 +332,15 @@ function bip(raw){
 }
 $('#bt-man').onclick=()=>{bip($('#cod-man').value);$('#cod-man').value='';$('#cod-man').focus()};
 $('#cod-man').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#bt-man').click()}};
+function renderPontos(){
+ const naFab=Object.values(lista.pacotes).filter(p=>!p.cancelado&&p.ponto);
+ const cont={};naFab.forEach(p=>cont[p.ponto]=(cont[p.ponto]||0)+1);
+ const P=Object.keys(cont).sort();if(atual.ponto&&!P.includes(atual.ponto))P.push(atual.ponto);
+ $('#pontos').innerHTML=P.length?P.map(x=>`<button data-ponto="${esc(x)}" class="${x===atual.ponto?'on':''}">${esc(x)} <small>(${cont[x]||0})</small></button>`).join(''):'<small class="m">A lista do dia ainda não foi colada.</small>';
+}
+$('#pontos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.ponto;if(x===atual.ponto)return;if(atual.itens.length){alertBox('Feche esta entrega ('+atual.ponto+') antes de trocar de ponto.');return}atual.ponto=x;save('cc_atual',atual);$('#flash').style.display='none';renderPontos()};
 function renderBip(){
+ renderPontos();
  $('#cont').textContent=atual.itens.length;$('#contb').textContent=atual.barrados.length;
  const a=atual.itens.slice().reverse().map(i=>`<li class="${i.status==='fora'?'wa':''}"><span><b>${esc(i.cod)}</b><br>${esc(i.itens||'fora da lista')} ${i.loja?'· '+esc(i.loja):''}</span><button data-del="${esc(i.cod)}" aria-label="Tirar">×</button></li>`);
  const b=atual.barrados.map(i=>`<li class="no"><span><b>${esc(i.cod)}</b> · CANCELADO, separado<br>${esc(i.itens)}</span></li>`);
@@ -379,22 +393,22 @@ $('#bt-salvar').onclick=()=>{
  if(!atual.itens.length){alertBox('Nenhum pacote bipado ainda.');abrir('bipar');return}
  const local=$('#f-local').value.trim(),atend=$('#f-atend').value.trim(),quem=$('#f-quem').value.trim();
  if(!atend){$('#f-atend').focus();$('#f-atend').style.borderColor='red';return}
- const e={id:atual.id,data:agora(),local,atend,quem,assinatura:temAss?assinaturaPequena():'',foto:fotoData,itens:atual.itens,barrados:atual.barrados};
+ const e={id:atual.id,ponto:atual.ponto||'',data:agora(),local,atend,quem,assinatura:temAss?assinaturaPequena():'',foto:fotoData,itens:atual.itens,barrados:atual.barrados};
  hist.unshift(e);if(hist.length>30)hist=hist.slice(0,30);save('cc_hist',hist);
- addFila({a:'comp',comp:{ent:String(e.id),data:e.data,local,atend,quem,n:e.itens.length,nb:e.barrados.length,cods:e.itens.map(i=>i.cod).join(' '),codsb:e.barrados.map(i=>i.cod).join(' '),assinatura:e.assinatura,foto:e.foto}});
+ addFila({a:'comp',comp:{ent:String(e.id),data:e.data,local,atend,quem,n:e.itens.length,nb:e.barrados.length,cods:e.itens.map(i=>i.cod).join(' '),codsb:e.barrados.map(i=>i.cod).join(' '),ponto:e.ponto,assinatura:e.assinatura,foto:e.foto}});
  try{localStorage.setItem('cc_local',local);localStorage.setItem('cc_quem',quem)}catch(x){}
- atual={id:Date.now(),itens:[],barrados:[]};save('cc_atual',atual);fotoData='';$('#f-prev').style.display='none';$('#f-foto').value='';$('#f-atend').value='';ajustaCanvas();
+ atual={id:Date.now(),ponto:'',itens:[],barrados:[]};save('cc_atual',atual);fotoData='';$('#f-prev').style.display='none';$('#f-foto').value='';$('#f-atend').value='';ajustaCanvas();
  mostrarComp(e);
 };
 
 function textoComp(e){
  const porLoja={};e.itens.forEach(i=>{const k=i.loja||'sem loja';porLoja[k]=(porLoja[k]||0)+1});
- return `COMPROVANTE DE ENTREGA J&T – Lovic\n${e.data}\nLocal: ${e.local||'-'}\nRecebido por: ${e.atend}\nEntregue por: ${e.quem||'-'}\nPacotes: ${e.itens.length} (${Object.entries(porLoja).map(([k,v])=>k+' '+v).join(', ')})\n\n`+e.itens.map((i,n)=>`${n+1}. ${i.cod} ${i.itens?'- '+i.itens:''}${i.status==='fora'?' (fora da lista)':''}`).join('\n')+(e.barrados.length?`\n\nBARRADOS (cancelados, NÃO entregues): ${e.barrados.length}\n`+e.barrados.map(i=>'- '+i.cod+' '+(i.itens||'')).join('\n'):'');
+ return `COMPROVANTE DE ENTREGA – ${e.ponto||'ponto'} – Lovic\n${e.data}\nLocal: ${e.local||'-'}\nRecebido por: ${e.atend}\nEntregue por: ${e.quem||'-'}\nPacotes: ${e.itens.length} (${Object.entries(porLoja).map(([k,v])=>k+' '+v).join(', ')})\n\n`+e.itens.map((i,n)=>`${n+1}. ${i.cod} ${i.itens?'- '+i.itens:''}${i.status==='fora'?' (fora da lista)':''}`).join('\n')+(e.barrados.length?`\n\nBARRADOS (cancelados, NÃO entregues): ${e.barrados.length}\n`+e.barrados.map(i=>'- '+i.cod+' '+(i.itens||'')).join('\n'):'');
 }
 let compAtual=null;
 function mostrarComp(e){
  compAtual=e;
- $('#comp').innerHTML=`<h2>Comprovante de entrega J&amp;T</h2>
+ $('#comp').innerHTML=`<h2>Comprovante de entrega · ${esc(e.ponto||'')}</h2>
  <p><b>${esc(e.data)}</b><br>Local: ${esc(e.local||'-')}<br>Recebido por: <b>${esc(e.atend)}</b><br>Entregue por: ${esc(e.quem||'-')}</p>
  <p style="font-size:22px"><b>${e.itens.length}</b> pacotes entregues${e.barrados.length?` · <span style="color:var(--vermelho)">${e.barrados.length} barrados (cancelados)</span>`:''}</p>
  <ol style="font-size:13px;padding-left:20px">${e.itens.map(i=>`<li>${esc(i.cod)} ${i.itens?'– '+esc(i.itens):''} ${i.loja?'('+esc(i.loja)+')':''}${i.status==='fora'?' <b style="color:var(--laranja)">fora da lista</b>':''}</li>`).join('')}</ol>
@@ -411,7 +425,7 @@ $('#bt-voltar').onclick=()=>abrir('hist');
 function links(c){return (c.foto?`<a class="lk" href="${esc(c.foto)}" target="_blank">📷 foto</a> `:'')+(c.assin?`<a class="lk" href="${esc(c.assin)}" target="_blank">✍ assinatura</a>`:'')}
 function renderHist(){
  const C=srv.comps.slice().reverse();
- $('#hist').innerHTML=C.length?C.map(c=>{const local=hist.find(h=>String(h.id)===String(c.ent));return `<div class="hist"><b>${esc(c.q)}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''}<br><small class="m">${esc(c.local||'')} · recebido por ${esc(c.atend)} · entregue por ${esc(c.quem||'-')}</small><br>${links(c)}${local?`<button class="b sec" data-ver="${esc(local.id)}" style="min-height:40px">Ver comprovante</button>`:''}</div>`}).join(''):'<p class="m">Nenhuma entrega salva ainda.</p>';
+ $('#hist').innerHTML=C.length?C.map(c=>{const local=hist.find(h=>String(h.id)===String(c.ent));return `<div class="hist"><b>${esc(c.q)}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''}<br><small class="m"><b>${esc(c.ponto||'')}</b> ${esc(c.local||'')} · recebido por ${esc(c.atend)} · entregue por ${esc(c.quem||'-')}</small><br>${links(c)}${local?`<button class="b sec" data-ver="${esc(local.id)}" style="min-height:40px">Ver comprovante</button>`:''}</div>`}).join(''):'<p class="m">Nenhuma entrega salva ainda.</p>';
 }
 $('#hist').onclick=e=>{const id=e.target.dataset.ver;if(!id)return;const h=hist.find(x=>String(x.id)===id);if(h)mostrarComp(h)};
 
@@ -431,11 +445,11 @@ function render(){
  const bipHoje=srv.bipes.filter(b=>String(b.q).startsWith(hj)&&b.st!=='removido');
  const hr=new Date().getHours();
  $('#saud').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(cfg.ap?', '+cfg.ap.split(' ')[0]:'')+'!';
- $('#sub').textContent=cfg.ap?'Aparelho: '+cfg.ap:'Etiquetas e entrega na J&T';
- $('#kpis').innerHTML=`<div class="kpi"><b>${prontos.length}</b>prontos na lista</div><div class="kpi g"><b>${entHoje}</b>entregues hoje</div><div class="kpi o"><b>${naFab.length}</b>ainda na fábrica</div><div class="kpi r"><b>${canc.length}</b>cancelados: tirar da pilha</div>`;
+ $('#sub').textContent=cfg.ap?'Aparelho: '+cfg.ap:'Etiquetas e entregas nos pontos';
+ $('#kpis').innerHTML=`<div class="kpi"><b>${prontos.length}</b>prontos na lista</div><div class="kpi g"><b>${entHoje}</b>entregues hoje</div><div class="kpi o"><b>${naFab.length}</b>ainda na fábrica</div><div class="kpi r"><b>${canc.length}</b>cancelados: tirar da pilha</div>`+(()=>{const g={};naFab.forEach(p=>{const k=p.ponto||'Outro';g[k]=(g[k]||0)+1});const s=Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<b>${esc(k)}</b> ${v}`).join(' · ');return s?`<div style="grid-column:1/-1;background:#fff;border:1px solid var(--borda);border-radius:14px;padding:8px 12px;font-size:14px">Falta sair por ponto: ${s}</div>`:''})();
  const ic={ok:'✔',barrado:'✖',fora:'⚠'};
  $('#aovivo').innerHTML=`<b>Ao vivo hoje</b> <small class="m">(${bipHoje.length} bipes)</small>`+(bipHoje.length?`<ul class="l">${bipHoje.slice(-12).reverse().map(b=>`<li class="${b.st==='barrado'?'no':b.st==='fora'?'wa':''}"><span>${esc(String(b.q).slice(11,16))} · <b>${esc(b.itens||b.cod)}</b> ${ic[b.st]||''}<br><small class="m">${esc(b.ap)}${b.loja?' · '+esc(b.loja):''}</small></span></li>`).join('')}</ul>`:'<p class="m" style="margin:4px 0 0">Nenhum pacote bipado hoje ainda.</p>')+
-  (compsHoje.length?`<p style="margin:10px 0 4px"><b>Entregas fechadas hoje</b></p>`+compsHoje.slice().reverse().map(c=>`<div class="hist" style="margin:4px 0"><b>${esc(String(c.q).slice(11,16))}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''} · ${esc(c.local||'')}<br><small class="m">recebido por ${esc(c.atend)} · ${esc(c.quem||'')}</small><br>${links(c)}</div>`).join(''):'');
+  (compsHoje.length?`<p style="margin:10px 0 4px"><b>Entregas fechadas hoje</b></p>`+compsHoje.slice().reverse().map(c=>`<div class="hist" style="margin:4px 0"><b>${esc(String(c.q).slice(11,16))}</b> · ${esc(c.n)} pacotes${+c.nb?` · <span style="color:var(--vermelho)">${esc(c.nb)} barrados</span>`:''} · <b>${esc(c.ponto||'')}</b> ${esc(c.local||'')}<br><small class="m">recebido por ${esc(c.atend)} · ${esc(c.quem||'')}</small><br>${links(c)}</div>`).join(''):'');
  $('#box-canc').innerHTML=canc.length?`<b style="color:var(--vermelho)">Cancelados: separar e NÃO entregar (${canc.length})</b><ul class="l">${canc.map(p=>`<li class="no"><span><b>${esc(p.cod)}</b><br>${esc(p.itens)} ${p.loja?'· '+esc(p.loja):''}</span></li>`).join('')}</ul>`:'<b>Nenhum cancelado na lista.</b>';
  $('#resumo-f').innerHTML=`<b>${atual.itens.length}</b> pacotes bipados${atual.barrados.length?` · <span style="color:var(--vermelho)">${atual.barrados.length} barrados</span>`:''}${atual.itens.some(i=>i.status==='fora')?'<br><span style="color:var(--laranja)">Tem pacote fora da lista: confira antes.</span>':''}`;
  renderStatus();renderBip();renderHist();
